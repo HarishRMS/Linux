@@ -1,254 +1,253 @@
-# Advanced Linux Commands 
+# very basic and commonly used Linux commands
 
-### Search for a pattern in a file (case-sensitive)
+### Create a directory
 ```bash
-grep "pattern" filename.txt
+mkdir folder_name
 ```
 
-### Search for a pattern (case-insensitive)
+### Create multiple directories at once
 ```bash
-grep -i "pattern" filename.txt
+mkdir dir1 dir2 dir3
 ```
 
-### Recursively search for a string in all files in a directory
+### Create a directory including parent directories
 ```bash
-grep -r "pattern" /path/to/directory
+mkdir -p parent/child
 ```
 
-### Show line numbers with matched text
-```bash
-grep -n "pattern" filename.txt
-```
-
-
-### Replace text in a file (does not modify original file)
-```bash
-sed 's/old/new/' filename.txt
-```
-
-### Replace all occurrences in a file
-```bash
-sed 's/old/new/g' filename.txt
-```
-
-### Replace and save changes to the same file (in-place)
-```bash
-sed -i 's/old/new/g' filename.txt
-```
-
-### Print specific fields from a file or command output
-```bash
-awk '{print $1}' filename.txt
-```
-
-### Print lines that match a pattern
-```bash
-awk '/pattern/ {print}' filename.txt
-```
-
-### Securely copy a file to a remote server
-```bash
-scp file.txt user@remote:/path/to/destination/
-```
-
-### Copy a directory to a remote server (with -r flag)
-```bash
-scp -r folder/ user@remote:/path/
-```
-
-### Create a hard link to a file
-```bash
-ln original.txt hardlink.txt
-```
-
-### Create a symbolic (soft) link
-```bash
-ln -s original.txt symlink.txt
-```
-
----
-
-## ZIP Command (Compress Files)
-
-### Install zip (if not installed)
+### creates a directory tree with multiple subdirectories
 
 ```bash
-sudo yum install zip     # RHEL/CentOS
-sudo apt install zip     # Ubuntu/Debian
+mkdir -p project/{src,bin,docs}
 ```
 
-### Create a Zip File
+### Show current directory path
+```bash
+pwd
+```
+
+### Stay in the current directory (no change)
+```bash
+cd .
+```
+
+### Go up one level back
+```bash
+cd ..
+```
+
+### Go up two levels back
+```bash
+cd ../..
+```
+
+### Delete an empty directory
+```bash
+rmdir foldername
+```
+
+### Delete a directory with all its contents (files + subfolders)
+```bash
+rm -rf foldername
+```
+
+### Create an empty file
+```bash
+touch filename.txt
+```
+
+### Create multiple files at once
+```bash
+touch file1.txt file2.txt file3.txt
+```
+
+### Create a hidden file
 
 ```bash
-zip archive.zip file.txt
+touch .hiddenfile
 ```
 
-### Zip Multiple Files
+### Create files with brace expansion
+```bash
+touch file{1..5}.log
+```
+
+
+### Open or create a file in Vim editor
+```bash
+vim filename.txt
+```
+
+### Display contents of a file
+```bash
+cat filename.txt
+```
+
+### Display file with line numbers
+```bash
+cat -n filename.txt
+```
+
+### Delete a single file
+```bash
+rm filename.txt
+```
+
+### Delete multiple files
+```bash
+rm file1.txt file2.log file3.csv
+```
+
+### Delete all files of a type
+```bash
+rm *.txt
+rm *.log
+```
+
+### Keep One Directory/File
+```bash
+rm -rf !(keepdir/file)
+```
+
+### Keep Multiple Directories/Files
+```bash
+rm -rf !(dir1|dir2|dir3)
+```
+
+### List files in the current directory
+```bash
+ls
+```
+
+### List files with detailed information
+```bash
+ls -l
+```
+
+### List files with human-readable sizes
 
 ```bash
-zip archive.zip file1.txt file2.txt
+ls -lh
 ```
 
-### Zip a Directory
+### List files by file size (largest first)
 
 ```bash
-zip -r archive.zip myfolder
+ls -lhS
 ```
 
-`-r` = recursive (include all files inside directory)
-
-### Extract Zip File
-
+### List files by file size (smallest first)
 ```bash
-unzip archive.zip
+ls -lhSr
 ```
 
-Extract to specific folder:
-
+### List files sorted by modification time (latest first)
 ```bash
-unzip archive.zip -d /path/to/directory
+ls -lt
 ```
 
-## View Zip Content
-
+### List files sorted by modification time (oldest first)
 ```bash
-unzip -l archive.zip
+ls -ltr
 ```
 
----
-
-## NOHUP Command (Run Process in Background)
-
-### What is nohup?
-
-* `nohup` = No Hang Up
-* Runs a command even after logout
-* Useful for long-running jobs
-
-### Basic Syntax
-
+### List all files including hidden ones
 ```bash
-nohup command &
+ls -a
 ```
 
-Example:
-
+### Display text in terminal
 ```bash
-nohup python script.py &
+echo "Hello, World"
 ```
 
-### Output File
-
-By default, output goes to:
-
-```
-nohup.out
-```
-
-### Redirect Output to Custom File
-
+### Write text into a file (overwrites content)
 ```bash
-nohup python script.py > output.log 2>&1 &
+echo "Hello" > file.txt
 ```
 
-Explanation:
-
-* `>` → redirect output
-* `2>&1` → redirect errors
-* `&` → run in background
-
-### Check Running Background Jobs
-
+### Append text to a file
 ```bash
-ps -ef | grep script.py
+echo "More text" >> file.txt
 ```
----
 
-### Stop Background Process
-
-Find PID:
-
+### Redirect command output to a file
 ```bash
-ps -ef | grep script.py
+ls -l > files.txt
 ```
 
-Kill it:
-
+### Append command output to a file
 ```bash
-kill PID
+ls -l >> files.txt
 ```
 
-Force kill:
-
+### View output and save to file at the same time
 ```bash
-kill -9 PID
+ls -l | tee output.txt
 ```
 
----
-
-## FIND Command (Search Files & Directories)
-
-### Basic Syntax
-
+### Append command output to file
 ```bash
-find /path -option value
+ls -l | tee -a output.txt
 ```
 
-### Find File by Name
-
+### Display current date and time
 ```bash
-find /home -name file.txt
+date
 ```
 
-Case insensitive:
-
+### Show the current operating system
 ```bash
-find /home -iname file.txt
+cat /etc/os-release
 ```
 
----
-
-### Find by File Type
-
-| Type      | Command   |
-| --------- | --------- |
-| File      | `-type f` |
-| Directory | `-type d` |
-
-Example:
-
+### Show available memory (RAM)
 ```bash
-find /home -type f -name "*.txt"
+free -h
 ```
 
-### Find by Size
-
+### Show disk space usage
 ```bash
-find /home -size +10M
+df -h
 ```
 
-| Symbol | Meaning      |
-| ------ | ------------ |
-| +      | Greater than |
-| -      | Less than    |
-
-Examples:
-
+### Show disk usage of a specific directory
 ```bash
-find / -size +100M
-find / -size -1G
+du -sh /path/to/directory
 ```
 
-### Find by Permission
-
+### Check private/local IP address
 ```bash
-find /home -perm 755
+hostname -I
 ```
 
-### Find by Owner
-
+### Check public IP address
 ```bash
-find /home -user john
+curl ifconfig.me
 ```
+
+### Show CPU information
+```bash
+lscpu
+```
+
+### List previously used commands
+```bash
+history
+```
+
+### Run previous command using arrow keys  
+**⬆️ Press the up arrow key** in terminal to access previous commands
+
+### Search through command history  
+**Press Ctrl + R** and start typing a previous command
+
+### Clear the terminal screen
+```bash
+clear
+```
+
+### Shortcut to clear the terminal  
+**Press Ctrl + L** (same as `clear`)
 
 ---
