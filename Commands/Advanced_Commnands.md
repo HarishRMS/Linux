@@ -20,7 +20,6 @@ grep -r "pattern" /path/to/directory
 grep -n "pattern" filename.txt
 ```
 
-
 ### Replace text in a file (does not modify original file)
 ```bash
 sed 's/old/new/' filename.txt
